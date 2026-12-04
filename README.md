@@ -1,8 +1,8 @@
 # by Adunni Studio
 
-A membership app for my handmade beaded-bag brand, [by Adunni](https://byadunni.com). Members pay a monthly or yearly subscription to unlock the full tutorial library, and anyone can buy a one-off 1:1 lesson with me. Payments run through [RevenueCat](https://www.revenuecat.com).
+A membership app for my handmade beaded bag brand by Adunni. Members pay a monthly or annual fee to gain access to the full tutorial library. Anyone can also buy a one-off 1:1 lesson from me. Payments are via RevenueCat.
 
-I built it to learn RevenueCat properly by using it for my own business. It covers both kinds of purchase RevenueCat handles:
+I built it to get to grips with RevenueCat properly by using it in my own business. It covers both kinds of purchase RevenueCat handles:
 
 | What you buy | Type of purchase | How access works |
 |---|---|---|
