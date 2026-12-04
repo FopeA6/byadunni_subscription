@@ -21,7 +21,7 @@ export interface Booking {
 export interface Me {
   appUserId: string;
   mode: "demo" | "revenuecat";
-  isPatron: boolean;
+  isMember: boolean;
   lessonCredits: number;
   bookings: Booking[];
   bookingUrl: string;

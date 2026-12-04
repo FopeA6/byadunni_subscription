@@ -24,7 +24,7 @@ export const demoPackages: DemoPackage[] = [
   {
     identifier: "$rc_monthly",
     offering: "membership",
-    productId: "patron_monthly",
+    productId: "member_monthly",
     title: "Monthly membership",
     description: "Every tutorial, new releases each month. Cancel any time.",
     price: "£6.99",
@@ -34,7 +34,7 @@ export const demoPackages: DemoPackage[] = [
   {
     identifier: "$rc_annual",
     offering: "membership",
-    productId: "patron_annual",
+    productId: "member_annual",
     title: "Yearly membership",
     description: "Everything in monthly, with two months free.",
     price: "£69.99",

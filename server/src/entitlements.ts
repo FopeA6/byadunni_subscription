@@ -1,4 +1,4 @@
-// "Does this person have the patron entitlement right now?"
+// "Does this person have the member entitlement right now?"
 // The server asks RevenueCat directly instead of trusting the browser, so nobody
 // can unlock premium tutorials by editing JavaScript in their dev tools.
 

@@ -29,7 +29,7 @@ export function createApp({ config, store, entitlements, clientDist }: AppDeps) 
   const app = express();
   app.use(express.json());
 
-  const isPatron = (appUserId: string) => entitlements.hasEntitlement(appUserId, config.entitlementId);
+  const isMember = (appUserId: string) => entitlements.hasEntitlement(appUserId, config.entitlementId);
 
   app.get("/api/health", (_req, res) => res.json({ ok: true, mode: config.mode }));
 
@@ -41,7 +41,7 @@ export function createApp({ config, store, entitlements, clientDist }: AppDeps) 
     try {
       const t = tutorials.find((x) => x.id === req.params.id);
       if (!t) return res.status(404).json({ error: "Tutorial not found" });
-      if (t.premium && !(await isPatron(res.locals.appUserId))) {
+      if (t.premium && !(await isMember(res.locals.appUserId))) {
         return res.status(403).json({ error: "membership_required", tutorial: publicView(t) });
       }
       res.json(t);
@@ -56,7 +56,7 @@ export function createApp({ config, store, entitlements, clientDist }: AppDeps) 
       res.json({
         appUserId: id,
         mode: config.mode,
-        isPatron: await isPatron(id),
+        isMember: await isMember(id),
         lessonCredits: store.getCredits(id),
         bookings: store.getBookings(id),
         bookingUrl: config.bookingUrl,

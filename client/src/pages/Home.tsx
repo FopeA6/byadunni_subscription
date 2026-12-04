@@ -24,7 +24,7 @@ export function Home() {
             Every bag I make takes hours and hundreds of beads. Here's how I do it.
           </p>
           <div className="hero-actions">
-            {me?.isPatron ? (
+            {me?.isMember ? (
               <a href="#library" className="btn btn-primary">Go to the library</a>
             ) : (
               <Link to="/membership" className="btn btn-primary">Become a member</Link>
@@ -53,13 +53,13 @@ export function Home() {
         <div className="section-head">
           <h2>Tutorial library</h2>
           <p className="muted">
-            {me?.isPatron ? "You're a member: everything is unlocked." : "Two free tutorials to start. Members unlock the rest."}
+            {me?.isMember ? "You're a member: everything is unlocked." : "Two free tutorials to start. Members unlock the rest."}
           </p>
         </div>
         {error && <p className="error">{error}</p>}
         <div className="grid">
           {tutorials.map((t) => (
-            <TutorialCard key={t.id} tutorial={t} unlocked={Boolean(me?.isPatron)} />
+            <TutorialCard key={t.id} tutorial={t} unlocked={Boolean(me?.isMember)} />
           ))}
         </div>
       </section>

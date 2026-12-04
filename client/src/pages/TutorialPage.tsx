@@ -26,7 +26,7 @@ export function TutorialPage() {
         else setState({ kind: "error", message: "Something went wrong loading this tutorial." });
       });
     // re-check when membership changes, e.g. straight after a purchase
-  }, [api, id, me?.isPatron]);
+  }, [api, id, me?.isMember]);
 
   if (state.kind === "loading") return <p className="page">Loading…</p>;
   if (state.kind === "error") return <p className="page error">{state.message}</p>;

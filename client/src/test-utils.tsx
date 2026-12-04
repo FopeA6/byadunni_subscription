@@ -14,7 +14,7 @@ export const packages: PackageView[] = [
 ];
 
 export function baseMe(overrides: Partial<Me> = {}): Me {
-  return { appUserId: "u1", mode: "demo", isPatron: false, lessonCredits: 0, bookings: [], bookingUrl: "https://example.com/book", ...overrides };
+  return { appUserId: "u1", mode: "demo", isMember: false, lessonCredits: 0, bookings: [], bookingUrl: "https://example.com/book", ...overrides };
 }
 
 /** Renders a page with a fake server and fake billing. */

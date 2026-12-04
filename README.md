@@ -6,7 +6,7 @@ I built it to learn RevenueCat properly by using it for something real: my own b
 
 | What you buy | Type of purchase | How access works |
 |---|---|---|
-| Monthly or yearly membership | **Subscription** (auto-renews) | Unlocks the `patron` **entitlement**. The server checks it with RevenueCat every time a premium tutorial is opened. |
+| Monthly or yearly membership | **Subscription** (auto-renews) | Unlocks the `member` **entitlement**. The server checks it with RevenueCat every time a premium tutorial is opened. |
 | 1:1 lesson | **Consumable** (bought, used up, bought again) | RevenueCat sends a `NON_RENEWING_PURCHASE` **webhook**, and my server adds a lesson credit. Booking a lesson uses one credit. |
 
 > **Stack:** React + TypeScript (Vite) · Node + Express + TypeScript · RevenueCat Web SDK (`@revenuecat/purchases-js`) · RevenueCat REST API and webhooks · Vitest and React Testing Library (33 tests) · GitHub Actions CI
@@ -25,7 +25,7 @@ Two tutorials are free. The rest show a 🔒 until you're a member.
 ![Tutorial library with locked tutorials](docs/screenshots/02-library-locked.jpg)
 
 ### 2. Hitting the paywall
-Opening a members-only tutorial asks **the server** for it. The server asks RevenueCat whether this customer has the `patron` entitlement. They don't, so it returns `403` without the tutorial steps. The lock isn't just CSS: the content never reaches the browser.
+Opening a members-only tutorial asks **the server** for it. The server asks RevenueCat whether this customer has the `member` entitlement. They don't, so it returns `403` without the tutorial steps. The lock isn't just CSS: the content never reaches the browser.
 
 ![Locked tutorial](docs/screenshots/03-tutorial-locked.jpg)
 
@@ -78,7 +78,7 @@ The account page shows membership status, unused credits and bookings, plus a wa
  purchases-js ── getOfferings() ───────────────────────────────────────────▶ Offerings
               ── purchase() ──── hosted checkout (Stripe) ─────────────────▶ Purchase recorded
                                                                                   │
- GET /api/tutorials/:id ───────▶ hasEntitlement("patron")? ── GET /v1/subscribers/:id ──▶
+ GET /api/tutorials/:id ───────▶ hasEntitlement("member")? ── GET /v1/subscribers/:id ──▶
                                  yes → steps / no → 403                           │
                                                                                   │ webhook
                                  POST /webhooks/revenuecat ◀──────────────────────┘
@@ -134,8 +134,8 @@ The server tests cover the paywall (`403` versus `200`), expired entitlements, w
 ## Connecting real RevenueCat (sandbox)
 
 1. **Create a project** in RevenueCat and add a **Web Billing** app. Use the Stripe sandbox while testing.
-2. **Products:** `patron_monthly` (subscription, 1 month), `patron_annual` (subscription, 1 year) and `lesson_1to1` (consumable).
-3. **Entitlement:** create `patron` and attach both membership products to it. Don't attach the lesson.
+2. **Products:** `member_monthly` (subscription, 1 month), `member_annual` (subscription, 1 year) and `lesson_1to1` (consumable).
+3. **Entitlement:** create `member` and attach both membership products to it. Don't attach the lesson.
 4. **Offerings:**
    - `membership`, with packages `$rc_monthly` and `$rc_annual`
    - `lessons`, with one package containing `lesson_1to1`
@@ -156,7 +156,7 @@ The secret key (`sk_…`) only ever lives on the server. The public key is desig
 - **Real sign-in.** At the moment each browser gets an anonymous App User ID stored in `localStorage`, and the server trusts the `X-App-User-Id` header. In production, I'd use a proper login and take the ID from the session, so purchases follow people across devices and nobody can claim another person's ID.
 - **A database.** Credits, bookings and processed webhook IDs are in memory, so they reset on restart. SQLite or Postgres behind the same `Store` methods would fix that.
 - **Verify the webhook signature** as well as the Authorization header.
-- **Members' discount on lessons**, using a second lesson product shown only to customers with `patron`.
+- **Members' discount on lessons**, using a second lesson product shown only to customers with `member`.
 - **Video hosting** for the tutorials (the steps are sample content for now).
 - **A mobile app** with Expo and `react-native-purchases`, reusing this backend.
 

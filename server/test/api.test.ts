@@ -34,21 +34,21 @@ describe("tutorial library", () => {
     expect(free.steps.length).toBeGreaterThan(0);
   });
 
-  it("blocks premium tutorials without the patron entitlement", async () => {
+  it("blocks premium tutorials without the member entitlement", async () => {
     const res = await request(app).get("/api/tutorials/kaleidoscope").set("X-App-User-Id", "user_1");
     expect(res.status).toBe(403);
     expect(res.body.error).toBe("membership_required");
   });
 
   it("serves premium tutorials once the entitlement is active", async () => {
-    entitlements.grant("user_1", "patron", new Date(Date.now() + 86_400_000));
+    entitlements.grant("user_1", "member", new Date(Date.now() + 86_400_000));
     const res = await request(app).get("/api/tutorials/kaleidoscope").set("X-App-User-Id", "user_1");
     expect(res.status).toBe(200);
     expect(res.body.steps.length).toBeGreaterThan(0);
   });
 
   it("treats an expired entitlement as no access", async () => {
-    entitlements.grant("user_1", "patron", new Date(Date.now() - 1000));
+    entitlements.grant("user_1", "member", new Date(Date.now() - 1000));
     const res = await request(app).get("/api/tutorials/kaleidoscope").set("X-App-User-Id", "user_1");
     expect(res.status).toBe(403);
   });
@@ -93,7 +93,7 @@ describe("RevenueCat webhook", () => {
     const res = await request(app)
       .post("/webhooks/revenuecat")
       .set("Authorization", AUTH)
-      .send(lessonEvent("e3", { type: "INITIAL_PURCHASE", product_id: "patron_monthly" }));
+      .send(lessonEvent("e3", { type: "INITIAL_PURCHASE", product_id: "member_monthly" }));
     expect(res.body.status).toBe("ignored");
   });
 
@@ -140,7 +140,7 @@ describe("demo checkout", () => {
     await request(app).post("/api/demo/purchase").set("X-App-User-Id", "user_1").send({ packageId: "lesson" });
     const me = await request(app).get("/api/me").set("X-App-User-Id", "user_1");
     expect(me.body.lessonCredits).toBe(1);
-    expect(me.body.isPatron).toBe(false);
+    expect(me.body.isMember).toBe(false);
   });
 
   it("is switched off when a real RevenueCat key is configured", async () => {

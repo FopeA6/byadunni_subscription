@@ -51,7 +51,7 @@ export function Membership() {
         </div>
 
         <div className="paywall-options">
-          {me?.isPatron ? (
+          {me?.isMember ? (
             <div className="success-panel">
               <h2>You're a member ✨</h2>
               <p>Thank you for supporting a small, handmade business.</p>

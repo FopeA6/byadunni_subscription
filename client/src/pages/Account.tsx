@@ -9,7 +9,7 @@ export function Account() {
 
   useEffect(() => {
     billing.managementUrl().then(setManageUrl).catch(() => setManageUrl(null));
-  }, [billing, me?.isPatron]);
+  }, [billing, me?.isMember]);
 
   async function restore() {
     setChecking(true);
@@ -30,9 +30,9 @@ export function Account() {
       <div className="account-grid">
         <div className="account-card">
           <h2>Membership</h2>
-          {me.isPatron ? (
+          {me.isMember ? (
             <>
-              <p><span className="pill pill-gold">Patron</span> All tutorials unlocked.</p>
+              <p><span className="pill pill-gold">Member</span> All tutorials unlocked.</p>
               {manageUrl && <a href={manageUrl} className="btn btn-ghost" target="_blank" rel="noreferrer">Manage subscription</a>}
             </>
           ) : (

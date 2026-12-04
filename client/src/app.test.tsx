@@ -66,7 +66,7 @@ describe("Membership paywall", () => {
   });
 
   it("purchases the chosen package and refreshes membership", async () => {
-    const me = vi.fn().mockResolvedValueOnce(baseMe()).mockResolvedValue(baseMe({ isPatron: true }));
+    const me = vi.fn().mockResolvedValueOnce(baseMe()).mockResolvedValue(baseMe({ isMember: true }));
     const { billing } = renderWithStudio(<Membership />, { api: { me } });
     await userEvent.click((await screen.findAllByRole("button", { name: "Join" }))[0]);
     expect(billing.purchase).toHaveBeenCalledWith(expect.objectContaining({ identifier: "$rc_monthly" }));

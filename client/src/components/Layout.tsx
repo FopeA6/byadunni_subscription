@@ -11,8 +11,9 @@ export function Layout() {
         </div>
       )}
       <header className="site-header">
-        <NavLink to="/" className="brand">
-          by Adunni <span>Studio</span>
+        <NavLink to="/" className="brand" aria-label="by Adunni Studio home">
+          <img src="/logo.png" alt="by Adunni" />
+          <span>Studio</span>
         </NavLink>
         <nav aria-label="Main">
           <NavLink to="/" end>Library</NavLink>
@@ -20,7 +21,7 @@ export function Layout() {
           <NavLink to="/lessons">1:1 Lessons</NavLink>
           <NavLink to="/account" className="account-link">
             Account
-            {me?.isPatron && <span className="pill pill-gold">Patron</span>}
+            {me?.isMember && <span className="pill pill-gold">Member</span>}
           </NavLink>
         </nav>
       </header>
@@ -28,7 +29,10 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className="site-footer">
-        <p>Handmade, one bag at a time. Beads sourced from Lagos, Nigeria.</p>
+        <div className="footer-brand">
+          <img src="/logo.png" alt="by Adunni" />
+          <p>Handmade, one bag at a time. Beads sourced from Lagos, Nigeria.</p>
+        </div>
         <p className="muted">Payments by RevenueCat · Sample tutorial content</p>
       </footer>
     </div>

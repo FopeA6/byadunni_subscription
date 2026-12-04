@@ -24,7 +24,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     mode: secret ? "revenuecat" : "demo",
     revenueCatSecretKey: secret,
     webhookAuth: env.REVENUECAT_WEBHOOK_AUTH ?? "Bearer local-dev-webhook-secret",
-    entitlementId: env.ENTITLEMENT_ID ?? "patron",
+    entitlementId: env.ENTITLEMENT_ID ?? "member",
     lessonProductId: env.LESSON_PRODUCT_ID ?? "lesson_1to1",
     bookingUrl: env.BOOKING_URL ?? "https://calendly.com/your-link/1-1-beading-lesson",
   };

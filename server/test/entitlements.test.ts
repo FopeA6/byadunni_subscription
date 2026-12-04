@@ -12,7 +12,7 @@ function fakeFetch(entitlements: Record<string, { expires_date: string | null }>
 describe("RevenueCatEntitlements", () => {
   it("calls the v1 subscribers endpoint with the secret key", async () => {
     const f = fakeFetch({});
-    await new RevenueCatEntitlements("sk_test", f, now).hasEntitlement("user 1", "patron");
+    await new RevenueCatEntitlements("sk_test", f, now).hasEntitlement("user 1", "member");
     expect(f).toHaveBeenCalledWith(
       "https://api.revenuecat.com/v1/subscribers/user%201",
       expect.objectContaining({ headers: expect.objectContaining({ Authorization: "Bearer sk_test" }) }),
@@ -20,27 +20,27 @@ describe("RevenueCatEntitlements", () => {
   });
 
   it("is true while the entitlement hasn't expired", async () => {
-    const rc = new RevenueCatEntitlements("sk", fakeFetch({ patron: { expires_date: "2027-01-04T12:00:00Z" } }), now);
-    expect(await rc.hasEntitlement("u", "patron")).toBe(true);
+    const rc = new RevenueCatEntitlements("sk", fakeFetch({ member: { expires_date: "2027-01-04T12:00:00Z" } }), now);
+    expect(await rc.hasEntitlement("u", "member")).toBe(true);
   });
 
   it("is false once it has expired", async () => {
-    const rc = new RevenueCatEntitlements("sk", fakeFetch({ patron: { expires_date: "2026-11-01T00:00:00Z" } }), now);
-    expect(await rc.hasEntitlement("u", "patron")).toBe(false);
+    const rc = new RevenueCatEntitlements("sk", fakeFetch({ member: { expires_date: "2026-11-01T00:00:00Z" } }), now);
+    expect(await rc.hasEntitlement("u", "member")).toBe(false);
   });
 
   it("treats a null expiry as lifetime access", async () => {
-    const rc = new RevenueCatEntitlements("sk", fakeFetch({ patron: { expires_date: null } }), now);
-    expect(await rc.hasEntitlement("u", "patron")).toBe(true);
+    const rc = new RevenueCatEntitlements("sk", fakeFetch({ member: { expires_date: null } }), now);
+    expect(await rc.hasEntitlement("u", "member")).toBe(true);
   });
 
   it("is false when the customer never had it", async () => {
     const rc = new RevenueCatEntitlements("sk", fakeFetch({}), now);
-    expect(await rc.hasEntitlement("u", "patron")).toBe(false);
+    expect(await rc.hasEntitlement("u", "member")).toBe(false);
   });
 
   it("throws when RevenueCat errors, rather than silently locking people out", async () => {
     const rc = new RevenueCatEntitlements("sk", fakeFetch({}, 500), now);
-    await expect(rc.hasEntitlement("u", "patron")).rejects.toThrow("500");
+    await expect(rc.hasEntitlement("u", "member")).rejects.toThrow("500");
   });
 });
