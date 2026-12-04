@@ -2,7 +2,7 @@
 
 A membership app for my handmade beaded-bag brand, [by Adunni](https://byadunni.com). Members pay a monthly or yearly subscription to unlock the full tutorial library, and anyone can buy a one-off 1:1 lesson with me. Payments run through [RevenueCat](https://www.revenuecat.com).
 
-I built it to learn RevenueCat properly by using it for something real: my own business. It covers both kinds of purchase RevenueCat handles:
+I built it to learn RevenueCat properly by using it for my own business. It covers both kinds of purchase RevenueCat handles:
 
 | What you buy | Type of purchase | How access works |
 |---|---|---|
@@ -20,7 +20,7 @@ Visitors land on the studio home page. The photos are of me and my bags.
 
 ![Home page](docs/screenshots/01-home.jpg)
 
-Two tutorials are free. The rest show a 🔒 until you're a member.
+Two tutorials are free. The rest show a padlock on it until you're a member.
 
 ![Tutorial library with locked tutorials](docs/screenshots/02-library-locked.jpg)
 
